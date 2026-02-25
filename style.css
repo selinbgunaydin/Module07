@@ -1,0 +1,140 @@
+/* --- General Reset & Accessibility Foundations --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    background-color: #F9F5EB; /* Warm cream background */
+    color: #333;
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Playfair Display', serif;
+}
+
+/* --- Responsive Navigation Menu --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2D5A27; /* Italian Basil Green */
+    padding: 1.2rem 8%;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 2rem;
+    letter-spacing: 4px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    padding: 0 20px;
+    font-weight: 400;
+    transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+    color: #A62626; /* Tomato Red accent */
+}
+
+/* Mobile Icon (Hamburger) Hidden by default */
+#menu-toggle { display: none; }
+.nav-icon { display: none; font-size: 2rem; cursor: pointer; }
+
+/* --- Hero Section (Background Size & Position Requirements) --- */
+.hero-section {
+    background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('chef.jpg');
+    height: 75vh;
+    background-size: cover; /* Mandatory property */
+    background-position: center; /* Mandatory property */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-overlay {
+    color: white;
+    padding: 20px;
+}
+
+.hero-overlay h1 { font-size: 4rem; margin-bottom: 10px; }
+
+/* --- Image Grid, Shapes, and Filters --- */
+.gallery-container {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.gallery-container h2 { margin-bottom: 50px; font-size: 2.8rem; color: #2D5A27; }
+
+.image-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.styled-img {
+    width: 350px;
+    height: 350px;
+    object-fit: cover;
+    /* Requirement: Image Shaping (Organic border radius) */
+    border-radius: 40px 10px 40px 10px;
+    /* Requirement: CSS Filters (Drop shadow and brightness) */
+    filter: drop-shadow(10px 10px 15px rgba(0,0,0,0.1)) brightness(1.05);
+    transition: all 0.4s ease;
+}
+
+.styled-img:hover {
+    filter: contrast(1.1) saturate(1.1);
+    transform: translateY(-8px);
+}
+
+.food-card h3 { margin-top: 15px; font-size: 1.5rem; }
+
+/* --- Responsive Layout (Media Queries) --- */
+@media (max-width: 768px) {
+    .nav-icon { display: block; } /* Show icon on small screens */
+    
+    .nav-links {
+        display: none; /* Hide menu links by default */
+        flex-direction: column;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background-color: #2D5A27;
+        padding: 30px 0;
+        text-align: center;
+    }
+
+    /* Show links when the toggle is checked */
+    #menu-toggle:checked ~ .nav-links {
+        display: flex;
+    }
+
+    .hero-overlay h1 { font-size: 2.8rem; }
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #222;
+    color: #eee;
+    padding: 40px 0;
+    text-align: center;
+}
